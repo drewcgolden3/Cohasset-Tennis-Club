@@ -450,6 +450,66 @@ a.pcard:hover h3 { color: var(--court); }
 @media (max-width: 900px) {
   .roster-row { grid-template-columns: 1fr; gap: 18px; }
 }
+/* Headshots: a portrait column at the front of each row. */
+.roster-row:has(.roster-photo) { grid-template-columns: minmax(0, 2.6fr) minmax(0, 3.4fr) minmax(0, 5fr) minmax(0, 2.4fr); }
+.roster-photo { margin: 0; overflow: hidden; border-radius: 4px; background: var(--pine); }
+.roster-photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 22%; }
+@media (max-width: 1100px) {
+  .roster-row:has(.roster-photo) { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+  .roster-row:has(.roster-photo) .roster-photo { grid-row: span 3; }
+}
+@media (max-width: 640px) {
+  .roster-row:has(.roster-photo) { grid-template-columns: 1fr; }
+  .roster-row:has(.roster-photo) .roster-photo { grid-row: auto; max-width: 320px; }
+}
+
+/* ---- Clubhouse, photo plates added Dec 2026 ------------------------------ */
+.clubhouse .grid-12 { align-items: end; }
+.clubhouse-head { grid-column: 1 / span 6; }
+.clubhouse-head + .section-lead { grid-column: 8 / -1; margin-top: 0; }
+.clubhouse-plates {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(14px, 1.6vw, 22px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.clubhouse-plates figure { margin: 0; }
+.clubhouse-plates .frame { overflow: hidden; background: var(--pine); border-radius: 4px; }
+.clubhouse-plates img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clubhouse-plates .lead-plate .frame { aspect-ratio: 4/3.2; }
+.clubhouse-plates .side { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(14px, 1.6vw, 22px); }
+.clubhouse-plates .side .frame { aspect-ratio: auto; height: 100%; }
+.clubhouse-plates .side figure { display: flex; flex-direction: column; min-height: 0; }
+.clubhouse-plates .side .frame { flex: 1; min-height: 0; }
+.clubhouse-plates .cap { margin-top: 10px; }
+@media (max-width: 900px) {
+  .clubhouse-head, .clubhouse-head + .section-lead { grid-column: 1 / -1; }
+  .clubhouse-head + .section-lead { margin-top: 20px; }
+  .clubhouse-plates { grid-template-columns: 1fr; }
+  .clubhouse-plates .side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .clubhouse-plates .side .frame { aspect-ratio: 4/3; height: auto; flex: none; }
+}
+@media (max-width: 520px) { .clubhouse-plates .side { grid-template-columns: 1fr; } }
+
+.courts-figure { grid-column: 1 / -1; margin: clamp(44px, 5vw, 68px) 0 0; }
+.courts-figure .frame { overflow: hidden; border-radius: 4px; background: var(--pine); }
+.courts-figure img { display: block; width: 100%; aspect-ratio: 21/9; object-fit: cover; object-position: center 62%; }
+@media (max-width: 720px) { .courts-figure img { aspect-ratio: 4/3; } }
+
+.detail-strip { margin: 0; background: var(--bone); }
+.detail-strip img { display: block; width: 100%; aspect-ratio: 24/9; max-height: 64vh; object-fit: cover; object-position: center 55%; }
+@media (max-width: 720px) { .detail-strip img { aspect-ratio: 16/10; } }
+
+.side-plate { margin: clamp(28px, 3.6vw, 40px) 0 0; overflow: hidden; border-radius: 4px; background: var(--pine); }
+.side-plate img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.side-plate + .cap { margin-top: 10px; }
+
+.visit-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(16px, 2vw, 28px); margin-top: clamp(40px, 6vw, 56px); align-items: stretch; }
+.visit-row .map-embed { margin-top: 0 !important; }
+.visit-sign { position: relative; margin: 0; overflow: hidden; background: var(--pine); box-shadow: var(--shadow-md); }
+.visit-sign img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+@media (max-width: 760px) {
+  .visit-row { grid-template-columns: 1fr; }
+  .visit-sign img { position: static; aspect-ratio: 4/3; height: auto; }
+}
 
 .coach-role { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--clay); margin-top: 8px; line-height: 1.6; }
 .coach-bio { margin-top: 16px; font-size: 0.98rem; color: var(--ink-mid); line-height: 1.7; }
