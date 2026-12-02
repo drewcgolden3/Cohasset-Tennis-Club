@@ -1534,3 +1534,5 @@ body.menu-open::after {
 @media (max-width: 700px) {
   .hero-logo-slot, .hero-logo.is-flying { width: clamp(240px, 70vw, 320px); }
 }
+/* Hero logo in its own navy and yellow, kept off the photographs by a thin white keyline. */
+.hl-light { filter: drop-shadow(0 4px 22px rgba(8, 18, 28, 0.35)); }
