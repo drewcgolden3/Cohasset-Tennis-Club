@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -32,29 +32,25 @@
 <body>
 
 <nav id="navbar">
+  <button class="menu-btn" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+    <span class="menu-label">Menu</span>
+  </button>
   <a href="index.html" class="nav-logo" aria-label="Cohasset Tennis Club — home">
     <img src="images/logo-nav.png" alt="Cohasset Tennis Club" class="nav-logo-img" width="246" height="168">
   </a>
-  <ul class="nav-links">
-    <li><a href="adult-tennis.html">Adult Tennis</a></li>
-    <li><a href="junior-tennis.html">Junior Tennis</a></li>
-    <li><a href="schedule.html">Schedule</a></li>
-    <li><a href="coaches.html" class="active">Coaches</a></li>
-    <li><a href="membership.html">Membership</a></li>
-    <li><a href="https://app.courtreserve.com/Online/Account/LogIn/16801" target="_blank" rel="noopener" class="nav-cta" data-book="nav-portal">Member Log In <span class="ext-arw">↗</span></a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
+  <a href="https://app.courtreserve.com/Online/Account/LogIn/16801" target="_blank" rel="noopener" class="nav-cta nav-login" data-book="nav-portal"><span class="nav-login-long">Member Log In</span><span class="nav-login-short">Log In</span> <span class="ext-arw">↗</span></a>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" aria-label="Site menu">
   <a href="adult-tennis.html" onclick="closeMobile()">Adult Tennis <span>01</span></a>
   <a href="junior-tennis.html" onclick="closeMobile()">Junior Tennis <span>02</span></a>
   <a href="schedule.html" onclick="closeMobile()">Schedule <span>03</span></a>
   <a href="coaches.html" onclick="closeMobile()">Coaches <span>04</span></a>
   <a href="membership.html" onclick="closeMobile()">Membership <span>05</span></a>
-  <a href="https://app.courtreserve.com/Online/Account/LogIn/16801" target="_blank" rel="noopener" class="mm-cta" data-book="nav-portal-mobile">Member Log In <span>06</span></a>
+  <a href="our-story.html" onclick="closeMobile()">Our Story <span>06</span></a>
+  <a href="contact.html" onclick="closeMobile()">Contact <span>07</span></a>
+  <a href="https://app.courtreserve.com/Online/Account/LogIn/16801" target="_blank" rel="noopener" class="mm-cta" data-book="nav-portal-mobile">Member Log In <span>08</span></a>
   <div class="mm-foot">21 Cedar St, Cohasset MA 02025<br>
     <a href="tel:17813839533">(781) 383-9533</a> · <a href="mailto:cohassettennis-club@gmail.com">Email the club</a></div>
 </div>
@@ -202,7 +198,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=21"></script>
+<script src="script.js?v=22"></script>
 <script src="chat.js?v=4"></script>
 </body>
 </html>

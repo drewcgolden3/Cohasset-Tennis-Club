@@ -30,8 +30,20 @@
     // The nav renders above the menu overlay, so it needs to know.
     document.body.classList.toggle("menu-open", isOpen);
   }
-  if (burger) burger.addEventListener("click", function () { toggleMenu(); });
-  window.closeMobile = function () { toggleMenu(false); };
+  if (burger) burger.addEventListener("click", function () {
+    toggleMenu();
+    burger.setAttribute("aria-label", menu.classList.contains("open") ? "Close menu" : "Open menu");
+  });
+  window.closeMobile = function () { toggleMenu(false); if (burger) burger.setAttribute("aria-label", "Open menu"); };
+  // The menu is a panel from the left: Escape or a click outside closes it.
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu && menu.classList.contains("open")) { window.closeMobile(); burger.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (!menu || !menu.classList.contains("open")) return;
+    if (menu.contains(e.target) || burger.contains(e.target)) return;
+    window.closeMobile();
+  });
 
   /* ---- Homepage hero: slow cross-fade through the photographs ----------- */
   (function heroSlides() {

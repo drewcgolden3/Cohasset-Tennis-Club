@@ -1471,3 +1471,66 @@ body.menu-open .hero-logo.is-flying { visibility: hidden; }
   .hero-cue-line::after { animation: none; height: 52px; opacity: .55; }
 }
 .hero.hero--slides .hero-sub, .hero.hero--slides .hero-eyebrow, .hero.hero--slides .hero-foot { text-shadow: 0 2px 18px rgba(8, 18, 28, 0.7); }
+
+/* ==========================================================================
+   NAV, Dec 2026: Menu on the left, logo in the centre, Member Log In on the
+   right. The menu opens as a navy panel from the left at every width.
+   ========================================================================== */
+#navbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-content: stretch; }
+#navbar .nav-logo { justify-self: center; }
+.menu-btn {
+  justify-self: start; display: inline-flex; align-items: center; gap: 14px;
+  min-height: 44px; padding: 0; margin-left: -2px; background: none; border: 0; cursor: pointer;
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink);
+}
+.menu-icon { position: relative; display: block; width: 24px; height: 12px; }
+.menu-icon span {
+  position: absolute; left: 0; width: 24px; height: 1.5px; background: var(--pine);
+  transition: transform .4s var(--ease-expo), top .4s var(--ease-expo);
+}
+.menu-icon span:nth-child(1) { top: 2px; }
+.menu-icon span:nth-child(2) { top: 9px; }
+.menu-btn.open .menu-icon span:nth-child(1) { top: 5.5px; transform: rotate(45deg); }
+.menu-btn.open .menu-icon span:nth-child(2) { top: 5.5px; transform: rotate(-45deg); }
+.menu-btn:hover { color: var(--pine); }
+
+.nav-login {
+  justify-self: end; position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; color: var(--pine);
+}
+.nav-login::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px;
+  background: currentColor; transform: scaleX(0); transition: transform .35s var(--ease-expo);
+}
+.nav-login:hover::after { transform: scaleX(1); }
+.nav-login .ext-arw { display: inline-block; margin-left: 3px; transition: transform .35s var(--ease-expo); }
+.nav-login:hover .ext-arw { transform: translate(2px, -2px); }
+.nav-login-short { display: none; }
+@media (max-width: 560px) {
+  .nav-login-long { display: none; }
+  .nav-login-short { display: inline; }
+  .nav-login::after { right: 18px; }
+}
+@media (max-width: 340px) { .menu-label { display: none; } }
+
+.mobile-menu {
+  inset: 0 auto 0 0; width: min(460px, 100vw);
+  transform: translateX(-100%);
+  box-shadow: 18px 0 60px rgba(8, 18, 28, 0.28);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a { font-size: clamp(1.9rem, 7.6vw, 2.5rem); }
+body.menu-open::after {
+  content: ""; position: fixed; inset: 0; z-index: 998;
+  background: rgba(12, 26, 36, 0.42); animation: menuScrim .4s var(--ease-soft) both;
+}
+@keyframes menuScrim { from { opacity: 0; } to { opacity: 1; } }
+
+/* Homepage hero: the logo alone, a touch above centre. */
+.hero.hero--slides .container { padding-top: 0; padding-bottom: 6vh; }
+.hero.hero--slides .hero-mark { margin-top: 0; }
+.hero-logo-slot, .hero-logo.is-flying { width: clamp(280px, 34vw, 500px); }
+@media (max-width: 700px) {
+  .hero-logo-slot, .hero-logo.is-flying { width: clamp(240px, 70vw, 320px); }
+}
