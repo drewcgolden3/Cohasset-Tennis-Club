@@ -1654,3 +1654,7 @@ body.menu-open::after {
   .explore-actions .btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+/* A tile whose subject sits low in the frame carries its words at the top. */
+.tile--top::after { background: linear-gradient(0deg, rgba(12, 26, 36, 0) 40%, rgba(12, 26, 36, 0.78) 100%); }
+.tile--top .tile-text { top: clamp(14px, 1.6vw, 22px); bottom: auto; }
+.tile--top .tile-arw { background: rgba(12, 26, 36, 0.35); }
