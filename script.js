@@ -33,6 +33,93 @@
   if (burger) burger.addEventListener("click", function () { toggleMenu(); });
   window.closeMobile = function () { toggleMenu(false); };
 
+  /* ---- Homepage hero: slow cross-fade through the photographs ----------- */
+  (function heroSlides() {
+    var host = document.getElementById("heroSlides");
+    if (!host) return;
+    var els = host.querySelectorAll(".hero-slide");
+    if (els.length < 2 || reduce) return;          // reduced motion: hold on the courts
+    var HOLD = 5000, FADE = 2600, i = 0, timer = null, inView = true;
+    host.closest(".hero").style.setProperty("--hero-fade", FADE + "ms");
+    function advance() {
+      var next = (i + 1) % els.length;
+      var img = els[next].querySelector("img");
+      if (img && !img.complete) {                   // never fade to a half-loaded frame
+        img.loading = "eager";
+        img.addEventListener("load", advance, { once: true });
+        return;
+      }
+      els[i].classList.remove("is-active");
+      i = next;
+      els[i].classList.add("is-active");
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!inView || document.hidden) return;
+      timer = setTimeout(advance, HOLD + FADE);
+    }
+    // Start fetching the next photograph once the first has painted.
+    window.addEventListener("load", function () {
+      els.forEach(function (el) { var im = el.querySelector("img"); if (im) im.loading = "eager"; });
+    });
+    document.addEventListener("visibilitychange", schedule);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; schedule(); }).observe(host);
+    }
+    schedule();
+  })();
+
+  /* ---- Homepage hero: the logo rides up into the nav bar ----------------
+     The logo is lifted out to <body> and fixed over its slot. While the page
+     scrolls through the travel distance its vertical move is exactly
+     -scrollY, so it rises with the page, drifting left and shrinking until it
+     parks on the bar's logo. Cream fades to navy as it crosses onto ivory. */
+  (function heroLogoFlight() {
+    var logo = document.getElementById("heroLogo");
+    var slot = document.querySelector(".hero-logo-slot");
+    var target = document.querySelector("#navbar .nav-logo-img");
+    if (!logo || !slot || !target) return;
+    var light = logo.querySelector(".hl-light");
+    var dark = logo.querySelector(".hl-dark");
+    var sx = 0, sy = 0, tx = 0, ty = 0, endScale = 1, dist = 1, ticking = false;
+
+    document.body.appendChild(logo);
+    logo.classList.add("is-flying");
+    document.body.classList.add("flight-on");
+
+    function measure() {
+      var s = slot.getBoundingClientRect();
+      sx = s.left; sy = s.top + window.scrollY;
+      logo.style.width = s.width + "px";
+      var t = target.getBoundingClientRect();     // the bar is fixed, so this holds
+      endScale = s.width ? t.width / s.width : 1;
+      tx = t.left; ty = t.top;
+      dist = Math.max(1, sy - ty);
+      render();
+    }
+    function render() {
+      var p = Math.min(1, Math.max(0, window.scrollY / dist));
+      if (reduce) p = p >= 0.5 ? 1 : 0;
+      var x = sx + (tx - sx) * p;
+      var y = sy + (ty - sy) * p;
+      var k = 1 + (endScale - 1) * p;
+      logo.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + k + ")";
+      var swap = Math.min(1, Math.max(0, (p - 0.62) / 0.28));
+      light.style.opacity = String(1 - swap);
+      dark.style.opacity = String(swap);
+    }
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { render(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+  })();
+
   /* ---- Footer year ------------------------------------------------------- */
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
