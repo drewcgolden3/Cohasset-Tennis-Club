@@ -132,6 +132,30 @@
     measure();
   })();
 
+  /* ---- Homepage: the next junior session -------------------------------
+     Start dates match the season calendar on junior-tennis.html (#sessions);
+     update both together. Runs every year without editing. */
+  (function nextJuniorSession() {
+    var el = document.querySelector("[data-next-session]");
+    if (!el) return;
+    var starts = [
+      { name: "Session I", m: 8, d: 2 },    // September 2
+      { name: "Session II", m: 9, d: 19 },  // October 19
+      { name: "Session III", m: 0, d: 5 },  // January 5
+      { name: "Session IV", m: 2, d: 23 }   // March 23
+    ];
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var best = null;
+    starts.forEach(function (s) {
+      var d = new Date(now.getFullYear(), s.m, s.d);
+      if (d < now) d = new Date(now.getFullYear() + 1, s.m, s.d);
+      if (!best || d < best.date) best = { name: s.name, date: d };
+    });
+    el.textContent = "Next: " + best.name + " starts " + months[best.date.getMonth()] + " " + best.date.getDate();
+    el.hidden = false;
+  })();
+
   /* ---- Footer year ------------------------------------------------------- */
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();

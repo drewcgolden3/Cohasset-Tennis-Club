@@ -1536,3 +1536,54 @@ body.menu-open::after {
 }
 /* Hero logo in its own navy and yellow, kept off the photographs by a thin white keyline. */
 .hl-light { filter: drop-shadow(0 4px 22px rgba(8, 18, 28, 0.35)); }
+
+/* ==========================================================================
+   HOMEPAGE AUDIT PASS (Dec 2026)
+   ========================================================================== */
+/* A word in the stats strip sits on the same baseline as the big numerals. */
+.figures dd.dd-word {
+  font-size: clamp(2.1rem, 3.7vw, 3.4rem); letter-spacing: -0.01em;
+  height: calc(clamp(3.4rem, 6.6vw, 6rem) * 0.9);
+  display: flex; align-items: flex-end;
+}
+@media (max-width: 700px) { .figures dd.dd-word { white-space: nowrap; } }
+
+/* Next junior session, filled in by script.js. */
+.way-next {
+  margin-top: 12px !important; font-size: 0.86rem !important; font-weight: 600;
+  letter-spacing: 0.04em; color: var(--pine) !important;
+}
+.way-next::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #FEC201; margin-right: 9px; vertical-align: 0.08em;
+}
+
+/* Coach portraits in the homepage roster. */
+.pro-photo { margin: 0 0 22px; overflow: hidden; border-radius: 4px; background: var(--pine); }
+.pro-photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 22%; }
+.pros-roster .pro { padding-top: clamp(24px, 3vw, 34px); }
+
+/* Facility: the photo grid sits under the copy and facts. */
+.facility .clubhouse-plates { margin-top: clamp(48px, 6vw, 80px); }
+
+/* Membership: the junior trial line under the tiers. */
+.tier-note { margin-top: clamp(22px, 2.6vw, 30px); color: var(--ink-mid); font-size: 0.98rem; }
+.tier-note strong { color: var(--pine); font-weight: 600; }
+
+/* Closing section: every way to reach the club in one place. */
+.invite-contact { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+.invite-contact a {
+  color: var(--bone); font-size: 0.98rem; border-bottom: 1px solid rgba(245, 240, 230, 0.28);
+  padding-bottom: 2px; transition: border-color .3s var(--ease-soft), color .3s var(--ease-soft);
+}
+.invite-contact a:hover { color: #FEC201; border-color: #FEC201; }
+
+/* The bar already carries Member Log In; the menu repeats it only on phones. */
+@media (min-width: 561px) { .mobile-menu .mm-cta { display: none; } }
+@media (max-width: 700px) {
+  .pros-roster { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .pros-roster .pro, .pros-roster .pro:first-child { padding: 22px 0 6px; border-left: 0; }
+  .pro .role { min-height: 3.2em; font-size: 9.5px; letter-spacing: 0.16em; }
+  .pro h3 { font-size: 1.55rem; }
+  .pro p { font-size: 0.9rem; }
+}
