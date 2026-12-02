@@ -1530,9 +1530,9 @@ body.menu-open::after {
 /* Homepage hero: the logo alone, a touch above centre. */
 .hero.hero--slides .container { padding-top: 0; padding-bottom: 6vh; }
 .hero.hero--slides .hero-mark { margin-top: 0; }
-.hero-logo-slot, .hero-logo.is-flying { width: clamp(280px, 34vw, 500px); }
+.hero-logo-slot, .hero-logo.is-flying { width: clamp(240px, 26vw, 390px); }
 @media (max-width: 700px) {
-  .hero-logo-slot, .hero-logo.is-flying { width: clamp(240px, 70vw, 320px); }
+  .hero-logo-slot, .hero-logo.is-flying { width: clamp(210px, 60vw, 270px); }
 }
 /* Hero logo in its own navy and yellow, kept off the photographs by a thin white keyline. */
 .hl-light { filter: drop-shadow(0 4px 22px rgba(8, 18, 28, 0.35)); }
