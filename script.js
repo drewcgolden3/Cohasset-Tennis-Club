@@ -51,7 +51,7 @@
     if (!host) return;
     var els = host.querySelectorAll(".hero-slide");
     if (els.length < 2 || reduce) return;          // reduced motion: hold on the courts
-    var HOLD = 5000, FADE = 2600, i = 0, timer = null, inView = true;
+    var HOLD = 3750, FADE = 2600, i = 0, timer = null, inView = true;
     host.closest(".hero").style.setProperty("--hero-fade", FADE + "ms");
     function advance() {
       var next = (i + 1) % els.length;
