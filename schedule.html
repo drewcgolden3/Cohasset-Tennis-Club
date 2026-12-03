@@ -59,9 +59,14 @@
 <section id="schedule" class="section section-top">
   <div class="container">
     <div data-reveal>
-      <h1 class="section-title">Weekly clinics &amp; round robins.</h1>
-      <p class="section-lead">Early Ballers, Stroke of the Week, the 105 clinic and more. Members sign up in the
-      CourtReserve portal or by calling the front desk — the board updates automatically.</p>
+      <h1 class="section-title">Schedule</h1>
+      <p class="section-lead">The recurring weekly clinics and round robins, open to members. Sign up in the
+      CourtReserve portal or call the front desk.</p>
+      <div class="hero-cta" style="margin-top:clamp(20px,2.6vw,28px)">
+        <a href="https://app.courtreserve.com/Online/Account/LogIn/16801" target="_blank" rel="noopener" class="btn btn-primary" data-book="schedule-portal">Member Log In <span class="arw">↗</span></a>
+        <a href="tel:17813839533" class="link-arrow">(781) 383-9533 <span class="arw">→</span></a>
+        <a href="membership.html" class="link-arrow">Not a member? See membership <span class="arw">→</span></a>
+      </div>
     </div>
 
     <div class="sched-days" id="schedDays" role="tablist" aria-label="Day of week"></div>
@@ -77,10 +82,7 @@
   <div class="container">
     <div class="split" style="align-items:flex-start">
       <div data-reveal>
-        <span class="eyebrow">Beyond the weekly board</span>
-        <h2 class="section-title">Not everything runs weekly.</h2>
-        <p class="section-lead">The board above is the recurring week. Junior clinics run in four seasonal sessions,
-        and contract time books by the season rather than by the week.</p>
+        <h2 class="section-title">Not on the weekly board</h2>
         <figure class="side-plate"><img src="images/detail-scoreboard.jpg" alt="A courtside flip scoreboard at the net on the indoor courts" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       </div>
       <div class="ledger" data-reveal-stagger>
@@ -109,17 +111,6 @@
   </div>
 </section>
 
-<section class="closer">
-  <div class="container closer-in" data-reveal>
-    <div>
-      <h2>Everything on this board is open to members.</h2>
-    </div>
-    <div class="closer-actions">
-      <a href="membership.html" class="btn btn-primary">See membership <span class="arw">→</span></a>
-      <a href="tel:17813839533" class="link-arrow">(781) 383-9533</a>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="container">
@@ -386,8 +377,7 @@
     });
   }
   function renderFoot() {
-    const bookingLine = "Members sign up for sessions in the CourtReserve portal. ";
-    $("schedFoot").innerHTML = bookingLine + "Schedule is subject to change. Questions? Call <a href=\"tel:" + CONFIG.phoneHref + "\">" + CONFIG.phone + "</a> · " + CONFIG.address + ".";
+    $("schedFoot").innerHTML = "Schedule is subject to change. Questions? Call <a href=\"tel:" + CONFIG.phoneHref + "\">" + CONFIG.phone + "</a> · " + CONFIG.address + ".";
   }
   function renderAll() { renderDays(); renderFilters(); renderList(); renderFoot(); }
 
