@@ -1739,3 +1739,6 @@ body.menu-open::after {
 .facility .facts > div { padding: 12px 0; }
 .facility .facts dd { font-size: clamp(1.15rem, 1.5vw, 1.4rem); }
 .facility .clubhouse-plates { margin-top: clamp(32px, 4vw, 48px); }
+/* Membership: tiers and facility share a ground, so collapse the doubled section padding */
+#tiers { padding-bottom: clamp(36px, 4vw, 56px); }
+#tiers + .facility { padding-top: clamp(36px, 4vw, 56px); }
