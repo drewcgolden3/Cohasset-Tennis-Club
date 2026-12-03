@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=32">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -58,31 +58,50 @@
 <!-- HERO -->
 <header class="hero hero-page hero-split">
   <div class="hero-bg">
-    <img src="images/bud-christo.jpg" alt="Tennis Director Christo Schultz with Bud Schultz in the Cohasset Tennis Club clubhouse"
-         class="hero-photo" fetchpriority="high" width="1600" height="1656" style="--crop:18%">
+    <img src="images/adult-lesson.jpg" alt="A Cohasset Tennis Club pro talking with a player beside a ball cart on the indoor courts"
+         class="hero-photo" fetchpriority="high" width="1800" height="1201" style="--crop:50%">
   </div>
   <div class="container">
     <div class="hero-copy">
-      <span class="eyebrow hero-eyebrow" data-reveal>Adult Tennis</span>
-      <h1 data-reveal style="transition-delay:.08s">Coaching that actually changes your game.</h1>
-      <p class="hero-sub" data-reveal style="transition-delay:.16s">Stroke clinics, one-on-one coaching, live-ball
-      doubles and competitive league play — instruction from pros who have coached at the very top of the sport.</p>
+      <span class="eyebrow hero-eyebrow" data-reveal>Lessons, clinics &amp; teams</span>
+      <h1 data-reveal style="transition-delay:.08s">Adult Tennis</h1>
+      <p class="hero-sub" data-reveal style="transition-delay:.16s">Private and semi-private lessons, group clinics,
+      round robins, and USTA and MITA teams, all coached by the club's pros.</p>
       <div class="hero-cta" data-reveal style="transition-delay:.24s">
         <a href="adult-request.html" class="btn btn-lt">Request a lesson <span class="arw">→</span></a>
-        <a href="#competitive" class="btn btn-ghost">Competitive play</a>
+        <a href="schedule.html" class="btn btn-ghost">See the weekly schedule</a>
       </div>
     </div>
   </div>
 </header>
 
+<!-- AT A GLANCE -->
+<section class="jr-facts-band">
+  <div class="container">
+    <dl class="jr-facts" data-reveal-stagger>
+      <div data-reveal><dt>Lessons</dt><dd>Private, semi-private, Pro + 3</dd></div>
+      <div data-reveal><dt>Lesson length</dt><dd>30 to 120 minutes</dd></div>
+      <div data-reveal><dt>Clinics</dt><dd>Beginner to intermediate</dd></div>
+      <div data-reveal><dt>Teams</dt><dd>Women's USTA &amp; MITA</dd></div>
+      <div data-reveal><dt>Match play</dt><dd>Men's, round robins, contract time</dd></div>
+      <div data-reveal><dt>Membership</dt><dd>From $1,235 / year</dd></div>
+    </dl>
+  </div>
+</section>
+
 <!-- PRIVATE LESSONS -->
 <section class="section" id="lessons">
   <div class="container">
-    <div data-reveal style="max-width:62ch">
-      <h2 class="section-title">One-on-one.</h2>
-      <p class="section-lead">Work with the pro of your choice — Christo, Sonny, Chizzy, Whitney or Dylan — or let us
-      match you to the right coach. Three formats, each bookable from 30 to 120 minutes.</p>
-      <a href="coaches.html" class="link-arrow" style="margin-top:8px">Meet the coaching staff <span class="arw">→</span></a>
+    <div class="split" style="align-items:center">
+      <div data-reveal>
+        <h2 class="section-title">Private lessons</h2>
+        <p class="section-lead">Work with the pro of your choice (Christo, Sonny, Chizzy, Whitney or Dylan) or let us
+        match you to the right coach.</p>
+        <a href="coaches.html" class="link-arrow" style="margin-top:8px">Meet the coaching staff <span class="arw">→</span></a>
+      </div>
+      <figure class="plate ad-portrait" data-reveal style="margin:0; transition-delay:.1s">
+        <img src="images/lesson-ball.jpg" alt="A Cohasset Tennis Club pro holding a tennis ball during a private lesson" loading="lazy" decoding="async" width="1200" height="1799">
+      </figure>
     </div>
 
     <div class="lanes" style="margin-top:clamp(48px,6vw,72px)" data-reveal-stagger>
@@ -93,7 +112,6 @@
         a serve, or a habit.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One player, one coach</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30 to 120 minutes</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Standing weekly or bi-weekly times available</li>
         </ul>
         <div class="lane-foot">
@@ -109,7 +127,6 @@
         split between two.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Two players, one coach</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30 to 120 minutes</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ideal for doubles partners and spouses</li>
         </ul>
         <div class="lane-foot">
@@ -146,12 +163,11 @@
   <div class="container">
     <div class="split" style="align-items:flex-start">
       <div data-reveal>
-        <span class="eyebrow">Group instruction</span>
-        <h2 class="section-title">Adult clinics.</h2>
-        <p class="section-lead">Stroke-focused instruction for every level, from dedicated beginner options to our
-        popular intermediate clinic — plus custom clinics you can build with a few other members.</p>
+        <h2 class="section-title">Adult clinics</h2>
+        <p class="section-lead">Group instruction from beginner to intermediate, plus custom clinics you can build
+        with a few other members. Times are on the weekly schedule.</p>
         <a href="schedule.html" class="btn btn-primary" style="margin-top:26px">See this week's schedule <span class="arw">→</span></a>
-        <figure class="side-plate"><img src="images/adult-lesson.jpg" alt="A Cohasset Tennis Club pro talking with a player beside a ball cart on the indoor courts" loading="lazy" decoding="async" width="1800" height="1201"></figure>
+        <figure class="side-plate"><img src="images/courts-indoor.jpg" alt="The indoor Har-Tru courts at Cohasset Tennis Club" loading="lazy" decoding="async" width="2200" height="1467"></figure>
       </div>
       <div class="ledger" data-reveal-stagger>
         <div class="ledger-row" data-reveal>
@@ -183,10 +199,8 @@
 <section class="section" id="competitive">
   <div class="container">
     <div data-reveal>
-      <span class="eyebrow">Compete for Cohasset</span>
-      <h2 class="section-title">Ways to compete.</h2>
-      <p class="section-lead">From in-house ladders and round robins to women's USTA and MITA teams — structured,
-      competitive, and genuinely fun, at whatever level you play.</p>
+      <h2 class="section-title">Competitive play</h2>
+      <p class="section-lead">In-house match play and round robins, and women's USTA and MITA teams.</p>
     </div>
     <div class="ledger" data-reveal-stagger>
       <div class="ledger-row" data-reveal>
@@ -212,7 +226,7 @@
     </div>
 
     <div style="margin-top:clamp(48px,6vw,72px)" data-reveal>
-      <h2 class="section-title">How to join a team.</h2>
+      <h2 class="section-title">How to join a team</h2>
       <p class="section-lead">Teams and match play are organised by our staff rather than booked online, so
       placement matches you to the right level and format.</p>
     </div>
@@ -238,18 +252,6 @@
   </div>
 </section>
 
-<section class="closer">
-  <div class="container closer-in" data-reveal>
-    <div>
-      <h2>Tell us what you want to work on.</h2>
-      <p>Who's playing, what you'd like to sharpen, and when you're free. We reply within two days.</p>
-    </div>
-    <div class="closer-actions">
-      <a href="adult-request.html" class="btn btn-primary">Request a lesson <span class="arw">→</span></a>
-      <a href="coaches.html" class="link-arrow">Meet the coaches</a>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="container">
