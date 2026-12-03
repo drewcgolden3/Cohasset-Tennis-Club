@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="styles.css?v=41">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -61,20 +61,16 @@
 </div>
 
 <!-- HERO -->
-<header class="hero hero-page">
-  <div class="hero-bg"><div class="court-motif"></div></div>
-  <div class="container">
-    <span class="eyebrow hero-eyebrow" data-reveal>Contact</span>
-    <h1 data-reveal style="transition-delay:.08s">We'd love to see you on the courts.</h1>
-    <p class="hero-sub" data-reveal style="transition-delay:.16s">Questions about membership, lessons, or junior programs?
-    Give us a call, send an email, or use one of the quick links below.</p>
-  </div>
-</header>
+
 
 <!-- CONTACT INFO -->
-<section class="section">
+<section class="section section-top">
   <div class="container">
-    <div class="info-grid" data-reveal-stagger>
+    <div data-reveal>
+      <h1 class="section-title">Contact</h1>
+      <p class="section-lead">Call, email, or stop by the club.</p>
+    </div>
+    <div class="info-grid" style="margin-top:clamp(32px,4vw,48px)" data-reveal-stagger>
       <div class="info-item" data-reveal>
         <div class="k">Call</div>
         <div class="v"><a href="tel:17813839533">(781) 383-9533</a></div>
@@ -86,6 +82,15 @@
       <div class="info-item" data-reveal>
         <div class="k">Visit</div>
         <div class="v"><a href="https://www.google.com/maps/search/?api=1&query=21+Cedar+St+Cohasset+MA+02025" target="_blank" rel="noopener">21 Cedar St<br>Cohasset, MA 02025</a></div>
+      </div>
+      <div class="info-item" data-reveal>
+        <div class="k">Hours</div>
+        <div class="v">7am – 10pm weekdays</div>
+      </div>
+      <div class="info-item" data-reveal>
+        <div class="k">Junior program questions</div>
+        <div class="v v-sm"><a href="mailto:sonny@cohassettennis-club.com">sonny@cohassettennis-club.com</a></div>
+        <p class="info-note">Sonny Bisazza, Director of Junior Tennis</p>
       </div>
     </div>
 
@@ -99,36 +104,26 @@
   </div>
 </section>
 
-<!-- QUICK LINKS -->
+<!-- NEXT STEPS -->
 <section class="section band-alt">
   <div class="container">
-    <div data-reveal>
-      <span class="eyebrow">Quick links</span>
-      <h2 class="section-title">How can we help?</h2>
-    </div>
-    <div class="card-grid cols-3" style="margin-top:clamp(40px,6vw,56px)" data-reveal-stagger>
-      <a href="adult-tennis.html#lessons" class="pcard" data-reveal>
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.4"/></svg></span>
-        <h3>Lessons &amp; Clinics</h3>
-        <p>Private, semi-private and small-group coaching with the pro of your choice, for kids and adults.</p>
-        <span class="card-foot link-arrow">See adult tennis <span class="arw">→</span></span>
+    <h2 class="section-title" data-reveal>Get started</h2>
+    <div class="card-grid cols-3" style="margin-top:clamp(28px,3.6vw,40px)" data-reveal-stagger>
+      <a href="adult-request.html" class="pcard" data-reveal>
+        <h3>Request a lesson</h3>
+        <p>Private, semi-private or Pro + 3, with the pro of your choice.</p>
+        <span class="card-foot link-arrow">Request a lesson <span class="arw">→</span></span>
       </a>
-      <a href="junior-tennis.html" class="pcard" data-reveal>
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 21c0-4 2.9-6.5 6.5-6.5S18.5 17 18.5 21"/></svg></span>
-        <h3>Junior Program</h3>
-        <p>Sign your child up for our junior development program. Questions? Email Sonny.</p>
+      <a href="junior-registration.html" class="pcard" data-reveal>
+        <h3>Register a junior</h3>
+        <p>Clinics for ages 18 and under, placed by level.</p>
         <span class="card-foot link-arrow">Junior registration <span class="arw">→</span></span>
       </a>
       <a href="membership.html" class="pcard" data-reveal>
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4zM4 7l8 6 8-6"/></svg></span>
-        <h3>Join the Club</h3>
-        <p>Explore junior, individual, couple, and family memberships and how to sign up.</p>
+        <h3>Become a member</h3>
+        <p>Junior, individual, couples and family memberships.</p>
         <span class="card-foot link-arrow">See membership <span class="arw">→</span></span>
       </a>
-    </div>
-    <div data-reveal style="margin-top:40px">
-      <p class="prose" style="max-width:60ch"><strong>Junior program questions?</strong> Reach Director of Junior Tennis Sonny Bisazza at
-      <a href="mailto:sonny@cohassettennis-club.com" class="link-arrow" style="display:inline-flex">sonny@cohassettennis-club.com</a></p>
     </div>
   </div>
 </section>

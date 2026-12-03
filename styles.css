@@ -1742,3 +1742,6 @@ body.menu-open::after {
 /* Membership: tiers and facility share a ground, so collapse the doubled section padding */
 #tiers { padding-bottom: clamp(36px, 4vw, 56px); }
 #tiers + .facility { padding-top: clamp(36px, 4vw, 56px); }
+.info-item .v.v-sm { font-size: clamp(1.15rem, 1.5vw, 1.35rem); overflow-wrap: anywhere; }
+.info-note { margin: 8px 0 0; font-size: .9rem; color: var(--muted); }
+.info-grid .info-item:nth-child(n+4) { margin-top: 4px; }
