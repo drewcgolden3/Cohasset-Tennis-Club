@@ -1658,3 +1658,58 @@ body.menu-open::after {
 .tile--top::after { background: linear-gradient(0deg, rgba(12, 26, 36, 0) 40%, rgba(12, 26, 36, 0.78) 100%); }
 .tile--top .tile-text { top: clamp(14px, 1.6vw, 22px); bottom: auto; }
 .tile--top .tile-arw { background: rgba(12, 26, 36, 0.35); }
+
+/* ---- Junior Tennis page: facts, sessions, pricing, sign-up ------------- */
+.jr-facts-band { background: var(--pine-deep); color: var(--bone); padding: clamp(26px,3.4vw,38px) 0; }
+.jr-facts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 0; }
+.jr-facts > div { padding: 4px clamp(12px,1.6vw,22px); border-left: 1px solid rgba(245,240,230,.18); }
+.jr-facts > div:first-child { border-left: 0; padding-left: 0; }
+.jr-facts dt { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-lt); margin-bottom: 6px; }
+.jr-facts dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.12rem,1.5vw,1.36rem); line-height: 1.25; }
+@media (max-width: 1000px) {
+  .jr-facts { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
+  .jr-facts > div:nth-child(4) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 560px) {
+  .jr-facts { grid-template-columns: repeat(2, 1fr); }
+  .jr-facts > div { border-left: 0; padding-left: 0; }
+}
+
+.jr-sessions-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px,5vw,72px); align-items: start; }
+.jr-side-photo img { width: 100%; height: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+@media (max-width: 900px) {
+  .jr-sessions-grid { grid-template-columns: 1fr; }
+  .jr-side-photo img { aspect-ratio: 3/2; }
+}
+.srow .stag { display: inline-block; margin-left: 10px; padding: 2px 9px; font-size: .66rem; letter-spacing: .12em;
+  text-transform: uppercase; vertical-align: 2px; border: 1px solid var(--pine); color: var(--pine); font-family: var(--font-body); }
+.srow.is-now .stag { background: var(--pine); color: var(--bone); }
+
+.jr-prices { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px,2.4vw,28px); margin-top: clamp(28px,3.6vw,44px); }
+.jr-price { background: var(--card); border: 1px solid var(--border); padding: clamp(26px,3vw,38px); display: flex; flex-direction: column; }
+.jr-price.featured { border-color: var(--pine); box-shadow: inset 0 3px 0 var(--pine); }
+.jr-price h3 { font-family: var(--font-display); font-size: clamp(1.5rem,2.2vw,1.9rem); color: var(--pine); margin: 0 0 10px; }
+.jr-amt { font-family: var(--font-display); font-size: clamp(2.2rem,3.4vw,2.9rem); line-height: 1; color: var(--ink); margin-bottom: 16px; }
+.jr-amt small { font-family: var(--font-body); font-size: .82rem; color: var(--muted); letter-spacing: .02em; margin-left: 6px; }
+.jr-price p { color: var(--ink-mid); margin: 0 0 22px; }
+.jr-price ul { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 9px; }
+.jr-price li { display: flex; gap: 10px; align-items: center; color: var(--ink-mid); }
+.jr-price li svg { width: 15px; height: 15px; color: var(--pine); flex: none; }
+.jr-price .btn { margin-top: auto; align-self: flex-start; }
+.jr-note { margin-top: 22px; color: var(--muted); font-size: .95rem; }
+@media (max-width: 700px) { .jr-prices { grid-template-columns: 1fr; } }
+
+.jr-steps { list-style: none; padding: 0; margin: clamp(28px,3.6vw,44px) 0 0; display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(18px,2.4vw,28px); counter-reset: none; }
+.jr-steps li { border-top: 2px solid var(--pine); padding-top: 18px; }
+.jr-step-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pine); color: var(--bone);
+  font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 14px; }
+.jr-steps h3 { font-family: var(--font-display); font-size: clamp(1.3rem,1.8vw,1.55rem); color: var(--pine); margin: 0 0 6px; }
+.jr-steps p { color: var(--ink-mid); margin: 0; }
+.jr-contact { color: var(--ink-mid); margin: 0; max-width: 52ch; font-size: .95rem; }
+@media (max-width: 760px) { .jr-steps { grid-template-columns: 1fr; } }
+.jr-side-photo img { aspect-ratio: 3/2; }
+.jr-sessions-grid { align-items: center; }
+.jr-lead { display: flex; gap: 16px; align-items: center; margin: 6px 0 18px; }
+.jr-lead img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; flex: none; }
+.jr-lead p { margin: 0; color: var(--ink-mid); font-size: .95rem; line-height: 1.5; }
+.jr-lead strong { color: var(--pine); font-weight: 600; }

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=30">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -63,31 +63,46 @@
   </div>
   <div class="container">
     <div class="hero-copy">
-      <span class="eyebrow hero-eyebrow" data-reveal>Junior Tennis</span>
-      <h1 data-reveal style="transition-delay:.08s">Big energy. Small groups.</h1>
-      <p class="hero-sub" data-reveal style="transition-delay:.16s">Our junior program meets kids exactly where they are —
-      from a first red-ball class to high-school match prep — with a six-to-one cap so nobody waits in line for a turn.</p>
+      <span class="eyebrow hero-eyebrow" data-reveal>Ages 18 &amp; under</span>
+      <h1 data-reveal style="transition-delay:.08s">Junior Tennis</h1>
+      <p class="hero-sub" data-reveal style="transition-delay:.16s">Clinics for every level, from a first red-ball
+      class to high-school match prep, with no more than six players to a coach.</p>
       <div class="hero-cta" data-reveal style="transition-delay:.24s">
         <a href="junior-registration.html" class="btn btn-lt">Register a junior <span class="arw">→</span></a>
-        <a href="#sessions" class="btn btn-ghost">Session dates</a>
+        <a href="membership-request.html?tier=trial" class="btn btn-ghost">Try a session for $150</a>
       </div>
     </div>
   </div>
 </header>
+
+<!-- AT A GLANCE -->
+<section class="jr-facts-band">
+  <div class="container">
+    <dl class="jr-facts" data-reveal-stagger>
+      <div data-reveal><dt>Ages</dt><dd>18 &amp; under</dd></div>
+      <div data-reveal><dt>Group size</dt><dd>6 players per coach, max</dd></div>
+      <div data-reveal><dt>Levels</dt><dd>Red, orange, green, yellow ball</dd></div>
+      <div data-reveal><dt>Season</dt><dd>4 sessions, September to May</dd></div>
+      <div data-reveal><dt>Membership</dt><dd>$560 / year</dd></div>
+      <div data-reveal><dt>Trial</dt><dd>$150 per session</dd></div>
+    </dl>
+  </div>
+</section>
 
 <!-- PROGRAM -->
 <section class="section" id="program">
   <div class="container">
     <div class="split" style="align-items:center">
       <div data-reveal>
-        <h2 class="section-title">Every child plays at their own level.</h2>
+        <h2 class="section-title">The program</h2>
         <p class="section-lead">Players move through red, orange, green and yellow ball as their game grows, so
         every clinic is pitched at the level they are actually playing.</p>
-        <p class="section-lead">Led by <strong>Sonny Bisazza</strong>, a USPTA-certified junior-development specialist,
-        MIAA Division&nbsp;1 State Champion and Franklin Pierce MVP.</p>
+        <div class="jr-lead">
+          <img src="images/coach-sonny.jpg" alt="Sonny Bisazza, Director of Junior Tennis" loading="lazy" decoding="async" width="900" height="1349">
+          <p><strong>Sonny Bisazza</strong>, Director of Junior Tennis<br>USPTA-certified · MIAA Division&nbsp;1 State Champion · Franklin Pierce MVP</p>
+        </div>
         <a href="coaches.html" class="link-arrow" style="margin-top:8px">Meet the coaching staff <span class="arw">→</span></a>
       </div>
-
       <figure class="plate" data-reveal style="transition-delay:.1s; margin:0">
         <img src="images/junior-clinic.jpg" alt="A coach feeding a ball across the net to a young player during a junior clinic at Cohasset Tennis Club" decoding="async" width="1600" height="1053">
       </figure>
@@ -98,21 +113,21 @@
         <span class="lnum">01</span>
         <div><span class="lkick">Ratio</span><h3 class="lterm">6:1 maximum</h3></div>
         <p class="ldesc">Six players to a coach, every session, so every child gets real attention.</p>
-        </div>
+      </div>
       <div class="ledger-row" data-reveal>
         <span class="lnum">02</span>
-        <div><span class="lkick">Ages</span><h3 class="lterm">Red, orange, green, yellow</h3></div>
+        <div><span class="lkick">Levels</span><h3 class="lterm">Red, orange, green, yellow</h3></div>
         <p class="ldesc">A clear pathway from a first-ever class through to competitive yellow-ball tennis.</p>
-        </div>
+      </div>
       <div class="ledger-row" data-reveal>
         <span class="lnum">03</span>
         <div><span class="lkick">Point play</span><h3 class="lterm">Friday clinics</h3></div>
-        <p class="ldesc">Point-play clinics put fresh skills straight into match scenarios, so lessons stick.</p>
-        </div>
+        <p class="ldesc">Point-play clinics put fresh skills straight into match scenarios.</p>
+      </div>
       <div class="ledger-row" data-reveal>
         <span class="lnum">04</span>
-        <div><span class="lkick">Beyond</span><h3 class="lterm">Socials &amp; championships</h3></div>
-        <p class="ldesc">Holiday parties, club championships and birthday parties keep the season full.</p>
+        <div><span class="lkick">Events</span><h3 class="lterm">Socials &amp; championships</h3></div>
+        <p class="ldesc">Holiday parties, club championships and birthday parties through the season.</p>
       </div>
     </div>
   </div>
@@ -121,26 +136,70 @@
 <!-- SESSIONS -->
 <section class="section band-alt" id="sessions">
   <div class="container">
+    <div class="jr-sessions-grid">
+      <div data-reveal>
+        <h2 class="section-title">Session dates</h2>
+        <p class="section-lead">Join for the whole year or for a single session. Placement is by level and availability.</p>
+        <div class="sessions" style="margin-top:clamp(28px,3.4vw,40px)" data-reveal-stagger data-session-list>
+          <div class="srow" data-reveal data-start="9-2" data-end="10-18"><div class="sidx">I</div><div><div class="sname">Session I</div><div class="sdate">September 2 – October 19</div></div><div class="sweeks">7 weeks</div></div>
+          <div class="srow" data-reveal data-start="10-19" data-end="1-4"><div class="sidx">II</div><div><div class="sname">Session II</div><div class="sdate">October 19 – January 4</div></div><div class="sweeks">8 weeks</div></div>
+          <div class="srow" data-reveal data-start="1-5" data-end="3-22"><div class="sidx">III</div><div><div class="sname">Session III</div><div class="sdate">January 5 – March 22 · vacation week off</div></div><div class="sweeks">10 weeks</div></div>
+          <div class="srow" data-reveal data-start="3-23" data-end="5-22"><div class="sidx">IV</div><div><div class="sname">Session IV</div><div class="sdate">March 23 – May 22 · vacation week off</div></div><div class="sweeks">8 weeks</div></div>
+        </div>
+        <div class="hero-cta" style="margin-top:clamp(26px,3.4vw,34px)" data-reveal>
+          <a href="junior-registration.html" class="btn btn-primary">Register a junior <span class="arw">→</span></a>
+          <a href="schedule.html" class="link-arrow">Weekly schedule <span class="arw">→</span></a>
+        </div>
+      </div>
+      <figure class="plate jr-side-photo" data-reveal style="margin:0; transition-delay:.1s">
+        <img src="images/club-family-racquets.jpg" alt="Two coaches with four young players holding up their racquets beside a cart of tennis balls on an indoor court" loading="lazy" decoding="async" width="1600" height="1056">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="container">
     <div data-reveal>
-      <span class="eyebrow">Season calendar</span>
-      <h2 class="section-title">Four sessions, September to May.</h2>
-      <p class="section-lead">Join for the whole year or jump in for a single session. Placement is by level and availability.</p>
+      <h2 class="section-title">Pricing</h2>
+      <p class="section-lead">Start with a single trial session, or join for the year.</p>
     </div>
-    <div class="sessions" style="margin-top:clamp(28px,3.4vw,40px)" data-reveal-stagger>
-      <div class="srow" data-reveal><div class="sidx">I</div><div><div class="sname">Session I</div><div class="sdate">September 2 – October 19</div></div><div class="sweeks">7 weeks</div></div>
-      <div class="srow" data-reveal><div class="sidx">II</div><div><div class="sname">Session II</div><div class="sdate">October 19 – January 4</div></div><div class="sweeks">8 weeks</div></div>
-      <div class="srow" data-reveal><div class="sidx">III</div><div><div class="sname">Session III</div><div class="sdate">January 5 – March 22 · vacation week off</div></div><div class="sweeks">10 weeks</div></div>
-      <div class="srow" data-reveal><div class="sidx">IV</div><div><div class="sname">Session IV</div><div class="sdate">March 23 – May 22 · vacation week off</div></div><div class="sweeks">8 weeks</div></div>
+    <div class="jr-prices" data-reveal-stagger>
+      <article class="jr-price" data-reveal>
+        <h3>Junior trial</h3>
+        <div class="jr-amt">$150 <small>per session</small></div>
+        <p>Full access to junior clinics and programs for one session, so you can see how they take to it.</p>
+        <a href="membership-request.html?tier=trial" class="btn btn-ghost" data-tier="Junior Trial" data-book="jr-page-trial">Request a trial <span class="arw">→</span></a>
+      </article>
+      <article class="jr-price featured" data-reveal>
+        <h3>Junior membership</h3>
+        <div class="jr-amt">$560 <small>per year · ages 18 &amp; under</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All junior clinics &amp; sessions</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Point play &amp; round robins</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Club championships &amp; socials</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority program registration</li>
+        </ul>
+        <a href="membership-request.html?tier=junior" class="btn btn-primary" data-tier="Junior" data-book="jr-page-member">Request Junior membership <span class="arw">→</span></a>
+      </article>
     </div>
-    <p class="cr-widget-note" data-reveal style="margin-top:clamp(24px,3vw,32px)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
-      <span>Send a registration request and we will place your child by level and confirm the day and time.
-      Questions about placement? Email Sonny at
-      <a href="mailto:sonny@cohassettennis-club.com" class="inline-link">sonny@cohassettennis-club.com</a>.</span>
-    </p>
-    <div class="hero-cta" style="margin-top:clamp(26px,3.4vw,34px)" data-reveal>
+    <p class="jr-note" data-reveal>Family membership ($1,800 / year) covers the whole household. <a href="membership.html" class="inline-link">Compare all memberships</a>.</p>
+  </div>
+</section>
+
+<!-- HOW TO SIGN UP -->
+<section class="section band-alt" id="sign-up">
+  <div class="container">
+    <h2 class="section-title" data-reveal>How to sign up</h2>
+    <ol class="jr-steps" data-reveal-stagger>
+      <li data-reveal><span class="jr-step-n">1</span><h3>Send the registration form</h3><p>Your child's age, roughly where they are, and which days work.</p></li>
+      <li data-reveal><span class="jr-step-n">2</span><h3>We place your child</h3><p>We match them by level and confirm the day and time within two days.</p></li>
+      <li data-reveal><span class="jr-step-n">3</span><h3>Join or try a session</h3><p>Choose a junior membership, family membership, or a $150 trial session.</p></li>
+    </ol>
+    <div class="hero-cta" style="margin-top:clamp(28px,3.6vw,40px)" data-reveal>
       <a href="junior-registration.html" class="btn btn-primary">Register a junior <span class="arw">→</span></a>
-      <a href="schedule.html" class="btn btn-ghost">See the weekly schedule</a>
+      <p class="jr-contact">Questions about placement? Email Sonny at <a href="mailto:sonny@cohassettennis-club.com" class="inline-link">sonny@cohassettennis-club.com</a> or call <a href="tel:17813839533" class="inline-link">(781) 383-9533</a>.</p>
     </div>
   </div>
 </section>
@@ -149,8 +208,7 @@
 <section class="section" id="lessons">
   <div class="container">
     <div data-reveal>
-      <span class="eyebrow">One-on-one</span>
-      <h2 class="section-title">Private lessons for juniors.</h2>
+      <h2 class="section-title">Private lessons</h2>
       <p class="section-lead">Clinics build the game; a private lesson fixes the one thing holding it back. Book with
       the pro your child already knows, or let us match them to the right coach.</p>
     </div>
@@ -159,7 +217,7 @@
       <figure class="plate crop" data-reveal style="margin:0; --crop:52%">
         <img src="images/juniors-rally.jpg" alt="Two young players rallying across the net on an indoor court at Cohasset Tennis Club" decoding="async" width="1600" height="1065">
       </figure>
-      <p class="plate-cap"><b>On court</b><span>Point play puts the week's clinic straight into a rally.</span></p>
+      <p class="plate-cap"><b>Point play</b><span>Two juniors rallying on an indoor court.</span></p>
     </div>
 
     <div class="lanes" style="margin-top:clamp(40px,6vw,60px)" data-reveal-stagger>
@@ -215,12 +273,12 @@
 <section class="closer">
   <div class="container closer-in" data-reveal>
     <div>
-      <h2>Register your junior.</h2>
+      <h2>Register your junior</h2>
       <p>Their age, roughly where they are, and which days work. We confirm a placement within two days.</p>
     </div>
     <div class="closer-actions">
       <a href="junior-registration.html" class="btn btn-primary">Register a junior <span class="arw">→</span></a>
-      <a href="membership.html" class="link-arrow">See membership</a>
+      <a href="membership-request.html?tier=trial" class="link-arrow">Or try a session for $150 <span class="arw">→</span></a>
     </div>
   </div>
 </section>
@@ -262,7 +320,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=25"></script>
+<script src="script.js?v=26"></script>
 <script src="chat.js?v=4"></script>
 
 </body>

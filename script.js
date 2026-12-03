@@ -156,6 +156,30 @@
     el.hidden = false;
   })();
 
+  /* ---- Junior page: mark the session in progress and the next one ------- */
+  (function markSessions() {
+    var rows = document.querySelectorAll("[data-session-list] .srow[data-start]");
+    if (!rows.length) return;
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var y = now.getFullYear();
+    function md(str, yr) { var p = str.split("-"); return new Date(yr, +p[0] - 1, +p[1]); }
+    var current = -1, next = -1, nextDate = null;
+    rows.forEach(function (r, i) {
+      var s = md(r.dataset.start, y), e = md(r.dataset.end, y);
+      if (e < s) { if (now.getMonth() < 6) s = md(r.dataset.start, y - 1); else e = md(r.dataset.end, y + 1); }
+      if (now >= s && now <= e) current = i;
+      var ns = md(r.dataset.start, y); if (ns <= now) ns = md(r.dataset.start, y + 1);
+      if (!nextDate || ns < nextDate) { nextDate = ns; next = i; }
+    });
+    function tag(i, label, cls) {
+      if (i < 0) return;
+      var t = document.createElement("span"); t.className = "stag"; t.textContent = label;
+      rows[i].classList.add(cls); rows[i].querySelector(".sname").appendChild(t);
+    }
+    tag(current, "In progress", "is-now");
+    if (next !== current) tag(next, "Next", "is-next");
+  })();
+
   /* ---- Footer year ------------------------------------------------------- */
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
