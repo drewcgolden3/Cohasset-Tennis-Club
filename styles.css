@@ -1729,3 +1729,8 @@ body.menu-open::after {
   .os-quote { grid-template-columns: 1fr; }
   .os-quote-photo img { aspect-ratio: 4/3.4; object-position: 50% 22%; }
 }
+/* Membership facility: tighter facts + plates */
+.facility .facts { margin-top: 0; }
+.facility .facts > div { padding: 12px 0; }
+.facility .facts dd { font-size: clamp(1.15rem, 1.5vw, 1.4rem); }
+.facility .clubhouse-plates { margin-top: clamp(32px, 4vw, 48px); }
