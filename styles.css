@@ -1717,3 +1717,6 @@ body.menu-open::after {
 .ad-portrait img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 60%; }
 @media (max-width: 900px) { .ad-portrait { max-width: none; justify-self: stretch; } .ad-portrait img { aspect-ratio: 3/2; } }
 @media (max-width: 900px) { .ad-portrait img { object-position: 50% 88%; } }
+.os-facts { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--border); }
+.os-facts li { padding: 13px 0; border-bottom: 1px solid var(--border); color: var(--ink-mid); }
+.os-portrait img { display: block; width: 100%; aspect-ratio: 4/4.4; object-fit: cover; object-position: 50% 30%; }
