@@ -1720,3 +1720,5 @@ body.menu-open::after {
 .os-facts { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--border); }
 .os-facts li { padding: 13px 0; border-bottom: 1px solid var(--border); color: var(--ink-mid); }
 .os-portrait img { display: block; width: 100%; aspect-ratio: 4/4.4; object-fit: cover; object-position: 50% 30%; }
+.os-bud img { aspect-ratio: 16/10; object-position: 55% 60%; }
+.os-cap { margin-top: 10px; font-size: .85rem; color: var(--muted); }
