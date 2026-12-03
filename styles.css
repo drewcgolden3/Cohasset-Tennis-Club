@@ -1722,3 +1722,10 @@ body.menu-open::after {
 .os-portrait img { display: block; width: 100%; aspect-ratio: 4/4.4; object-fit: cover; object-position: 50% 30%; }
 .os-bud img { aspect-ratio: 16/10; object-position: 55% 60%; }
 .os-cap { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+.os-quote { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px,5vw,80px); align-items: center; }
+.os-quote-photo { margin: 0; overflow: hidden; }
+.os-quote-photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 800px) {
+  .os-quote { grid-template-columns: 1fr; }
+  .os-quote-photo img { aspect-ratio: 4/3.4; object-position: 50% 22%; }
+}
