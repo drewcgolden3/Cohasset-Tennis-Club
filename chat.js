@@ -179,6 +179,75 @@
     bodyEl.appendChild(wrap); bodyEl.scrollTop = bodyEl.scrollHeight;
   }
 
+  /* Tap-to-answer chips and the inline contact form. Only the latest set is
+     live: sending anything clears it, so old buttons can't be tapped out of
+     context. */
+  var liveReplies = null;
+  function clearReplies() { if (liveReplies) { liveReplies.remove(); liveReplies = null; } }
+
+  function chip(label) {
+    var c = document.createElement("button");
+    c.type = "button"; c.textContent = label;
+    css(c, { border: "1.5px solid " + PINE, background: "#fff", color: PINE, borderRadius: "999px", padding: "8px 14px", fontFamily: FONT, fontSize: "14px", fontWeight: "600", cursor: "pointer", lineHeight: "1.2" });
+    return c;
+  }
+  function setOn(c, on) { c.setAttribute("aria-pressed", on ? "true" : "false"); css(c, on ? { background: PINE, color: "#fff" } : { background: "#fff", color: PINE }); }
+
+  function addQuickReplies(q) {
+    clearReplies();
+    var wrap = document.createElement("div");
+    css(wrap, { display: "flex", flexWrap: "wrap", gap: "8px", alignSelf: "flex-start", maxWidth: "100%", margin: "2px 0 4px" });
+
+    if (q.contactForm) {
+      css(wrap, { flexDirection: "column", flexWrap: "nowrap", width: "84%", background: "#fff", border: "1px solid " + LINE, borderRadius: "14px", padding: "12px", gap: "8px" });
+      var fields = [["name", "Your name", "text", "name"], ["phone", "Phone", "tel", "tel"], ["email", "Email", "email", "email"]];
+      var els = {};
+      fields.forEach(function (f) {
+        var i = document.createElement("input");
+        i.type = f[2]; i.placeholder = f[1]; i.setAttribute("aria-label", f[1]); i.autocomplete = f[3];
+        css(i, { border: "1.5px solid " + LINE, borderRadius: "10px", padding: "9px 11px", fontSize: "16px", fontFamily: FONT, color: INK, outline: "none", width: "100%", boxSizing: "border-box" });
+        i.onfocus = function () { i.style.borderColor = CLAY; }; i.onblur = function () { i.style.borderColor = LINE; };
+        els[f[0]] = i; wrap.appendChild(i);
+      });
+      var err = document.createElement("div");
+      css(err, { fontSize: "12px", color: "#A23B2A", display: "none" });
+      var go = chip("Send to the front desk"); setOn(go, true);
+      css(go, { alignSelf: "stretch", borderRadius: "10px", padding: "10px" });
+      go.addEventListener("click", function () {
+        var n = els.name.value.trim(), p = els.phone.value.trim(), e = els.email.value.trim();
+        if (!n || (!p && !e)) { err.textContent = "Please add your name and a phone or email."; err.style.display = "block"; return; }
+        sendText("Name: " + n + (p ? "\nPhone: " + p : "") + (e ? "\nEmail: " + e : ""));
+      });
+      wrap.appendChild(err); wrap.appendChild(go);
+      setTimeout(function () { els.name.focus(); }, 60);
+    } else if (q.multiSelect) {
+      var picked = [];
+      var done = chip("Done");
+      css(done, { background: PINE, color: "#fff", opacity: ".45", pointerEvents: "none" });
+      q.options.forEach(function (o) {
+        var c = chip(o); setOn(c, false);
+        c.addEventListener("click", function () {
+          var at = picked.indexOf(o);
+          if (at >= 0) picked.splice(at, 1); else picked.push(o);
+          setOn(c, at < 0);
+          css(done, picked.length ? { opacity: "1", pointerEvents: "auto" } : { opacity: ".45", pointerEvents: "none" });
+        });
+        wrap.appendChild(c);
+      });
+      done.addEventListener("click", function () { if (picked.length) sendText(picked.join(", ")); });
+      wrap.appendChild(done);
+    } else {
+      q.options.forEach(function (o) {
+        var c = chip(o);
+        c.onmouseenter = function () { c.style.background = BG; }; c.onmouseleave = function () { c.style.background = "#fff"; };
+        c.addEventListener("click", function () { sendText(o); });
+        wrap.appendChild(c);
+      });
+    }
+    liveReplies = wrap;
+    bodyEl.appendChild(wrap); bodyEl.scrollTop = bodyEl.scrollHeight;
+  }
+
   addMsg("assistant", greeting + "\nAsk me about lessons, junior tennis, membership, or this week's schedule.");
 
   /* ---- open / close ---- */
@@ -200,6 +269,10 @@
   function doSend() {
     var t = input.value.trim(); if (!t) return;
     input.value = "";
+    sendText(t);
+  }
+  function sendText(t) {
+    clearReplies();
     messages.push({ role: "user", content: t }); addMsg("user", t);
     var typing = addMsg("assistant", "…");
     fetch(apiBase + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clientSlug: clientSlug, messages: messages }) })
@@ -211,6 +284,7 @@
         var reply = d.reply || d.error || "Sorry, something went wrong.";
         typing.textContent = reply; messages.push({ role: "assistant", content: reply });
         if (d.options && d.options.length) addOptions(d.options);
+        if (d.quickReplies) addQuickReplies(d.quickReplies);
         bodyEl.scrollTop = bodyEl.scrollHeight; })
       .catch(function () { typing.textContent = "Sorry, I couldn't reach the club just now — please try again in a moment, or call (781) 383-9533."; });
   }
