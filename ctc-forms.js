@@ -22,7 +22,7 @@
   (function preselectTier() {
     var tierField = document.getElementById("mb-tier");
     if (!tierField) return;
-    var slugs = { junior: "Junior", individual: "Individual", couples: "Couples", family: "Family", trial: "Junior Trial" };
+    var slugs = { junior: "Junior", individual: "Individual", couples: "Couples", family: "Family", trial: "Junior Trial", "adult-trial": "Adult Trial" };
     var wanted = null;
     try { wanted = slugs[(new URLSearchParams(location.search).get("tier") || "").toLowerCase()]; } catch (e) {}
     if (!wanted) return;
@@ -33,8 +33,8 @@
 
       var pick = document.getElementById("tierPick");
       if (pick) {
-        // Option text reads "Family — $1,800 / year"; show the price beside the name.
-        var price = tierField.options[i].textContent.split("—")[1];
+        // Prices are no longer published, so only the name is shown.
+        var price = "";
         document.getElementById("tierPickName").textContent = wanted + " membership";
         document.getElementById("tierPickPrice").textContent = price ? "· " + price.trim() : "";
         pick.hidden = false;
@@ -121,7 +121,7 @@
         name: val("mb-name") || "Website visitor",
         email: val("mb-email"),
         phone: val("mb-phone"),
-        interest: "Membership Request" + (tierEl && tierEl.value ? " — " + tierEl.value : ""),
+        interest: "Membership Inquiry" + (tierEl && tierEl.value ? " — " + tierEl.value : ""),
         source: "Membership Request Form",
         notes: val("mb-notes"),
       };

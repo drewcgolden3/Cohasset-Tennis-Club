@@ -147,7 +147,7 @@
     var starts = [
       { name: "Session I", m: 8, d: 2 },    // September 2
       { name: "Session II", m: 9, d: 19 },  // October 19
-      { name: "Session III", m: 0, d: 5 },  // January 5
+      { name: "Session III", m: 0, d: 4 },  // January 4
       { name: "Session IV", m: 2, d: 23 }   // March 23
     ];
     var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];

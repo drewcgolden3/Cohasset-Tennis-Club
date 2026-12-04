@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -52,7 +52,7 @@
   <a href="contact.html" onclick="closeMobile()">Contact</a>
   <a href="https://app.courtreserve.com/Online/Account/LogIn/16801" target="_blank" rel="noopener" class="mm-cta" data-book="nav-portal-mobile">Member Log In</a>
   <div class="mm-foot">21 Cedar St, Cohasset MA 02025<br>
-    <a href="tel:17813839533">(781) 383-9533</a> · <a href="mailto:cohassettennis-club@gmail.com">Email the club</a></div>
+    <a href="tel:17813839533">(781) 383-9533</a> · <a href="mailto:cohassettennisclub@gmail.com">Email the club</a></div>
 </div>
 
 <!-- SCHEDULE -->
@@ -117,7 +117,7 @@
     <p class="footer-word"><span>Cohasset</span> <span>Tennis Club</span><small>Est. 2002 · Cohasset, Massachusetts</small></p>
     <div class="footer-top">
       <div class="footer-brand">
-                <p>A members' racquet club on Boston's South Shore. Junior &amp; adult tennis, private lessons, and competitive teams since 2002.</p>
+                <p>A private tennis club on Boston's South Shore. Junior &amp; adult tennis, private lessons, and competitive teams since 2002.</p>
       </div>
       <div class="fcol"><h4>Play</h4>
         <a href="adult-tennis.html">Adult Tennis</a>
@@ -127,7 +127,7 @@
       </div>
       <div class="fcol"><h4>Join</h4>
         <a href="membership.html">Membership</a>
-        <a href="membership-request.html">Membership Request</a>
+        <a href="membership-request.html">Inquire About Membership</a>
         <a href="adult-request.html">Lesson Request</a>
         <a href="junior-registration.html">Junior Registration</a>
       </div>
@@ -139,7 +139,7 @@
       <div class="fcol"><h4>Visit</h4>
         <p>21 Cedar St<br>Cohasset, MA 02025</p>
         <a href="tel:17813839533">(781) 383-9533</a>
-        <a href="mailto:cohassettennis-club@gmail.com">cohassettennis-club@gmail.com</a>
+        <a href="mailto:cohassettennisclub@gmail.com">cohassettennisclub@gmail.com</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -149,7 +149,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=27"></script>
+<script src="script.js?v=28"></script>
 <script src="chat.js?v=4"></script>
 
 <!-- ================= INTERACTIVE SCHEDULE ENGINE ================= -->
@@ -159,10 +159,11 @@
 
   /* ---- 1. CONFIG ------------------------------------------------ */
   const CONFIG = {
-    // Google Sheet published as CSV (Sheet → File → Share → Publish to web → CSV).
-    // Columns: Day, Time, Program, Duration (min, optional), Coach (optional), Court (optional), Book (optional URL).
-    // Leave "" to use the built-in weekly schedule below.
-    sheetCsvUrl: "",
+    // The club edits this Google Sheet: "Cohasset Tennis Club — Weekly Schedule (website)".
+    // Columns: Day, Time, Program, Duration (min, optional), Coach (optional), Court (optional).
+    // It must be shared as "Anyone with the link can view". If it can't be read,
+    // the page falls back to the built-in week below.
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/1jsjBesNph2ESo3Sc5HFVuAxZ4LZPnLwIq8U7GnSrkto/gviz/tq?tqx=out:csv",
 
     // Intentionally empty: this site shows what's on, it does not book.
     // Members book everything in the CourtReserve portal.
@@ -237,7 +238,7 @@
   function parseTime(raw) {
     if (raw == null) return null;
     const s = String(raw).trim().toLowerCase().replace(/\./g, "").replace(/\s+/g, "");
-    const m = s.match(/^(\d{1,2})(?::?(\d{2}))?(am|pm)?$/);
+    const m = s.match(/^(\d{1,2})(?::?(\d{2}))?(?::\d{2})?(am|pm)?$/);
     if (!m) return null;
     let h = parseInt(m[1], 10); const min = m[2] ? parseInt(m[2], 10) : 0; const ap = m[3];
     if (isNaN(h) || min > 59) return null;

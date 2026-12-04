@@ -1749,3 +1749,99 @@ body.menu-open::after {
 /* Schedule: tighter rhythm between intro, actions and the board */
 #schedule .section-lead { margin-bottom: 0; }
 #schedule .sched-days { margin-top: clamp(28px, 3.4vw, 40px); }
+
+/* ---- Membership without published prices (Christo, 2026-12-04) ----------- */
+.tiers--plain .tier h3 { margin-top: 0; }
+.tiers--plain .tier .btn { white-space: normal; text-align: center; justify-content: center; }
+.trial-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
+.trial-pair .trial-bar { grid-template-columns: 1fr; gap: 18px; align-content: space-between; }
+.trial-pair .trial-bar .btn { justify-self: start; }
+@media (max-width: 860px) { .trial-pair { grid-template-columns: 1fr; } }
+.mb-note {
+  margin-top: clamp(26px, 3.4vw, 34px); max-width: 70ch;
+  font-size: 0.95rem; line-height: 1.65; color: var(--ink-mid);
+  padding-left: 16px; border-left: 2px solid var(--brass);
+}
+
+/* ---- Homepage: the club at a glance ------------------------------------- */
+.explore-lead { margin: 14px auto 0; max-width: 52ch; color: var(--ink-mid); font-size: 1.05rem; }
+.home-facts {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(28px, 4vh, 40px) 0 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.home-facts > div { padding: 18px clamp(12px, 1.6vw, 22px); border-left: 1px solid var(--border); }
+.home-facts > div:first-child { border-left: 0; }
+.home-facts dt { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.home-facts dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.35vw, 1.25rem); line-height: 1.3; color: var(--pine); }
+@media (max-width: 1000px) {
+  .home-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-facts > div { border-left: 0; border-top: 1px solid var(--border); }
+  .home-facts > div:nth-child(-n+2) { border-top: 0; }
+  .home-facts > div:nth-child(even) { border-left: 1px solid var(--border); }
+  .home-facts > div:last-child { grid-column: 1 / -1; border-left: 0; }
+}
+
+/* ---- Adult page: group-first order ---------------------------------------- */
+.ad-note { margin-top: 14px; font-size: .92rem; color: var(--muted); max-width: 46ch; }
+.ad-newbie {
+  margin-top: clamp(26px, 3.4vw, 36px); max-width: 760px;
+  background: var(--card); border: 1px solid var(--border-soft); border-left: 3px solid var(--brass);
+  padding: clamp(22px, 2.8vw, 32px) clamp(22px, 3vw, 36px);
+}
+.ad-newbie h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.7rem); color: var(--pine); line-height: 1.15; }
+.ad-newbie p { margin: 10px 0 14px; color: var(--ink-mid); line-height: 1.65; }
+.ad-sub { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.9rem); color: var(--pine); margin-bottom: 18px; }
+#match-play .ledger { margin-top: clamp(30px, 4vw, 44px); }
+
+/* ---- Junior pathway: "Grow your game" ------------------------------------ */
+.pathway {
+  list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px);
+  position: relative;
+}
+.pathway::before {
+  content: ""; position: absolute; top: 36px; left: 36px; right: 10%; height: 2px;
+  background: linear-gradient(90deg, #D9412E, #EC8A26, #6FA83A, #D9C62B, var(--pine));
+  opacity: .5;
+}
+.pw-stage {
+  position: relative; background: var(--card); border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--pw); padding: 22px clamp(18px, 1.6vw, 24px) 26px;
+}
+.pw-red { --pw: #D9412E; } .pw-orange { --pw: #EC8A26; } .pw-green { --pw: #6FA83A; }
+.pw-yellow { --pw: #D9C62B; } .pw-hp { --pw: var(--pine); }
+.pw-ball { width: 44px; height: 44px; display: block; filter: drop-shadow(0 3px 6px rgba(8,18,28,.18)); }
+.pw-n { display: block; margin-top: 16px; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.pw-stage h3 { margin-top: 6px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.35rem, 1.8vw, 1.6rem); line-height: 1.1; color: var(--pine); }
+.pw-stage p { margin-top: 10px; font-size: .95rem; line-height: 1.6; color: var(--ink-mid); }
+.pw-hp { background: var(--pine); border-color: var(--pine); }
+.pw-hp h3 { color: var(--bone); } .pw-hp p { color: rgba(245,240,230,.82); } .pw-hp .pw-n { color: var(--brass-lt); }
+.pw-hp .pw-ball circle { fill: #F6C733; }
+.pw-hp .pw-ball path { stroke: rgba(255,255,255,.9); }
+@media (max-width: 1000px) {
+  .pathway { grid-template-columns: 1fr; gap: 12px; }
+  .pathway::before { top: 20px; bottom: 20px; left: 45px; right: auto; width: 2px; height: auto;
+    background: linear-gradient(180deg, #D9412E, #EC8A26, #6FA83A, #D9C62B, var(--pine)); }
+  .pw-stage { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; border-top-width: 1px; border-left: 4px solid var(--pw); padding: 18px 20px; }
+  .pw-ball { grid-row: 1 / 4; }
+  .pw-n { margin-top: 0; }
+}
+
+/* ---- Coaches: short intro, full bio on tap ------------------------------- */
+.bio-more { margin-top: 14px; }
+.bio-more summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--pine);
+  padding: 6px 0; border-bottom: 1px solid var(--pine);
+}
+.bio-more summary::-webkit-details-marker { display: none; }
+.bio-more summary::after { content: "+"; font-size: 15px; letter-spacing: 0; line-height: 1; }
+.bio-more[open] summary::after { content: "–"; }
+.bio-more .bm-close, .bio-more[open] .bm-open { display: none; }
+.bio-more[open] .bm-close { display: inline; }
+.bio-more[open] summary { margin-bottom: 4px; }
+.bio-more p { margin-top: 14px; }
+.coach-bio:has(.bio-more[open]) > p:first-child { display: none; }
+.coach-bio:has(.bio-more[open]) .bio-more { margin-top: 0; }
+.roster-photo--soon { display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--pine); }
+.roster-photo--soon span { font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.4rem); color: var(--brass-lt); letter-spacing: .04em; }
