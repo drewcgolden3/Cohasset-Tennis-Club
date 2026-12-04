@@ -114,8 +114,14 @@
       var p = Math.min(1, Math.max(0, window.scrollY / dist));
       if (reduce) p = p >= 0.5 ? 1 : 0;
       var x = sx + (tx - sx) * p;
-      var y = sy + (ty - sy) * p;
       var k = 1 + (endScale - 1) * p;
+      // While travelling, the logo sits in the page at its slot's height and
+      // rides the native scroll, so phones never see it lag a frame behind.
+      // Only the drift and shrink are scripted. Once parked it pins to the bar.
+      var parked = p >= 1;
+      var y = parked ? ty : sy;
+      var pos = parked ? "fixed" : "absolute";
+      if (logo.style.position !== pos) logo.style.position = pos;
       logo.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + k + ")";
       var swap = Math.min(1, Math.max(0, (p - 0.62) / 0.28));
       light.style.opacity = String(1 - swap);

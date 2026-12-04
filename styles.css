@@ -80,6 +80,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  font-variant-emoji: text;
 }
 
 img, svg, video { display: block; max-width: 100%; }
