@@ -40,8 +40,8 @@
         pick.hidden = false;
       }
       var title = document.getElementById("request-title");
-      if (title) title.textContent = "Request " + (wanted === "Junior Trial" ? "a Junior Trial." : wanted + " membership.");
-      document.title = "Request " + wanted + " Membership | Cohasset Tennis Club";
+      if (title) title.textContent = "Inquire About " + wanted + " Membership";
+      document.title = "Inquire About " + wanted + " Membership | Cohasset Tennis Club";
       break;
     }
   })();
@@ -122,7 +122,7 @@
         email: val("mb-email"),
         phone: val("mb-phone"),
         interest: "Membership Inquiry" + (tierEl && tierEl.value ? " — " + tierEl.value : ""),
-        source: "Membership Request Form",
+        source: "Membership Inquiry Form",
         notes: val("mb-notes"),
       };
     } else {
