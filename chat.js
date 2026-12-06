@@ -257,7 +257,7 @@
   head.querySelector(".ctc-close").addEventListener("click", closePanel);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) closePanel(); });
 
-  /* Site buttons can open the chat: <a data-open-chat href="contact.html">.
+  /* Site buttons can open the chat: <a data-open-chat href="/contact">.
      The href stays as a fallback for the no-JS crawler and the widget failing. */
   window.CTC_CHAT = { open: openPanel };
   document.addEventListener("click", function (e) {
