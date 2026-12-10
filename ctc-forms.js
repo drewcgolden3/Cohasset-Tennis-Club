@@ -139,10 +139,8 @@
         source: isJunior ? "Junior Registration Form" : "Lesson Request Form",
         notes: isJunior && parent && player ? "Player: " + player : null,
       };
-      /* Members signing up for programs aren't sales leads: Switchboard
-         alerts staff and skips the membership follow-ups. */
-      var memberEl = form.querySelector('input[name="sb_member"]:checked');
-      if (memberEl) body.contactType = memberEl.value;
+      /* No member question: Switchboard recognises members from the club's
+         CourtReserve list by email/phone. */
     }
 
     var honeypot = form.querySelector('[name="company"]');
