@@ -124,6 +124,7 @@
         interest: "Membership Inquiry" + (tierEl && tierEl.value ? " — " + tierEl.value : ""),
         source: "Membership Inquiry Form",
         notes: val("mb-notes"),
+        contactType: "prospect",
       };
     } else {
       var player = val(isJunior ? "jr-player" : "a-player");
@@ -138,6 +139,10 @@
         source: isJunior ? "Junior Registration Form" : "Lesson Request Form",
         notes: isJunior && parent && player ? "Player: " + player : null,
       };
+      /* Members signing up for programs aren't sales leads: Switchboard
+         alerts staff and skips the membership follow-ups. */
+      var memberEl = form.querySelector('input[name="sb_member"]:checked');
+      if (memberEl) body.contactType = memberEl.value;
     }
 
     var honeypot = form.querySelector('[name="company"]');
@@ -180,6 +185,8 @@
 
     var body = new URLSearchParams();
     new FormData(form).forEach(function (value, key) {
+      // sb_* fields are for Switchboard only; Google Forms never sees them.
+      if (key.indexOf("sb_") === 0) return;
       if (String(value).trim() !== "") body.append(key, value);
     });
 
